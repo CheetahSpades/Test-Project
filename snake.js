@@ -98,7 +98,7 @@
   function spawnParticles(x, y, amount, hue) {
     for (let i = 0; i < amount; i += 1) {
       const angle = Math.random() * Math.PI * 2;
-      const speed = 0.7 + Math.random() * 2.4;
+      const speed = 0.8 + Math.random() * 2.4; 
       state.particles.push({
         x,
         y,
