@@ -1,3 +1,4 @@
+// git practice change
 (() => {
   const canvas = document.getElementById("game-canvas");
   const ctx = canvas.getContext("2d");
@@ -98,7 +99,7 @@
   function spawnParticles(x, y, amount, hue) {
     for (let i = 0; i < amount; i += 1) {
       const angle = Math.random() * Math.PI * 2;
-      const speed = 0.8 + Math.random() * 2.4; 
+      const speed = 0.3 + Math.random() * 1.4; 
       state.particles.push({
         x,
         y,
