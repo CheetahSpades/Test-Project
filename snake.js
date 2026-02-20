@@ -1,3 +1,4 @@
+// git practice changes
 (() => {
   const canvas = document.getElementById("game-canvas");
   const ctx = canvas.getContext("2d");
@@ -17,7 +18,7 @@
   const baseTickMs = 140;
   const minTickMs = 74;
   const storageKey = "aesthetic-snake-high-score";
-
+  const storedHighScore = Number(localStorage.getItem(storageKey));
   const stars = Array.from({ length: 62 }, () => ({
     x: Math.random() * canvas.width,
     y: Math.random() * canvas.height,
@@ -32,7 +33,7 @@
     food: { x: 0, y: 0 },
     particles: [],
     score: 0,
-    highScore: Number(localStorage.getItem(storageKey) || 0),
+    highScore: Number.isFinite(storedHighScore) ? storedHighScore : 0,
     running: false,
     paused: false,
     gameOver: false,
@@ -98,7 +99,7 @@
   function spawnParticles(x, y, amount, hue) {
     for (let i = 0; i < amount; i += 1) {
       const angle = Math.random() * Math.PI * 2;
-      const speed = 0.8 + Math.random() * 2.4; 
+      const speed = 0.3 + Math.random() * 1.4; 
       state.particles.push({
         x,
         y,

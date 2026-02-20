@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Neon Drift Snake</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Audiowide&family=Outfit:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow" aria-hidden="true"></div>
+    <main class="app-shell">
+      <header class="top-bar">
+        <div class="brand">
+          <p class="kicker">Arcade Reimagined</p>
+          <h1>Neon Drift Snake</h1>
+        </div>
+        <div class="hud">
+          <div class="stat">
+            <span>Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="stat">
+            <span>High Score</span>
+            <strong id="high-score">0</strong>
+          </div>
+          <div class="stat">
+            <span>Speed</span>
+            <strong id="speed-level">1x</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="arena-card">
+        <canvas id="game-canvas" width="560" height="560" aria-label="Snake game board"></canvas>
+        <div class="status-layer" id="status-layer">
+          <p id="status-title">Press Start</p>
+          <p id="status-text">Use arrow keys or WASD to glide through the grid.</p>
+        </div>
+      </section>
+
+      <section class="control-strip">
+        <button id="start-btn" class="btn btn-solid">Start</button>
+        <button id="pause-btn" class="btn">Pause</button>
+        <button id="restart-btn" class="btn">Restart</button>
+      </section>
+
+      <section class="touch-controls" aria-label="Touch controls">
+        <button data-direction="up" class="touch-btn">▲</button>
+        <div class="touch-row">
+          <button data-direction="left" class="touch-btn">◀</button>
+          <button data-direction="down" class="touch-btn">▼</button>
+          <button data-direction="right" class="touch-btn">▶</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="snake.js"></script>
+  </body>
+</html>
