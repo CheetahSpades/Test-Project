@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simple Finance Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="finance-tracker.css" />
+  </head>
+  <body>
+    <main class="tracker-shell">
+      <header class="hero">
+        <p class="kicker">Personal Budget</p>
+        <h1>Finance Tracker</h1>
+        <p class="subtitle">Track income and expenses in one place.</p>
+      </header>
+
+      <section class="summary-grid" aria-label="Summary">
+        <article class="summary-card income">
+          <p>Income</p>
+          <strong id="income-total">$0.00</strong>
+        </article>
+        <article class="summary-card expense">
+          <p>Expenses</p>
+          <strong id="expense-total">$0.00</strong>
+        </article>
+        <article class="summary-card balance">
+          <p>Balance</p>
+          <strong id="balance-total">$0.00</strong>
+        </article>
+      </section>
+
+      <section class="panel">
+        <h2>Add Transaction</h2>
+        <form id="transaction-form" class="form-grid">
+          <label>
+            Description
+            <input id="description" name="description" type="text" placeholder="Paycheck, Rent, Groceries" required />
+          </label>
+          <label>
+            Amount
+            <input id="amount" name="amount" type="number" step="0.01" min="0.01" placeholder="0.00" required />
+          </label>
+          <label>
+            Type
+            <select id="type" name="type">
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </label>
+          <label>
+            Category
+            <input id="category" name="category" type="text" placeholder="Salary, Food, Utilities" required />
+          </label>
+          <label>
+            Date
+            <input id="date" name="date" type="date" required />
+          </label>
+          <button type="submit" class="btn-primary">Save Transaction</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="list-header">
+          <h2>Transactions</h2>
+          <button id="clear-all" type="button" class="btn-secondary">Clear All</button>
+        </div>
+        <ul id="transaction-list" class="tx-list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <script src="finance-tracker.js"></script>
+  </body>
+</html>
