@@ -40,11 +40,25 @@
         <form id="transaction-form" class="form-grid">
           <label>
             Description
-            <input id="description" name="description" type="text" placeholder="Paycheck, Rent, Groceries" required />
+            <input
+              id="description"
+              name="description"
+              type="text"
+              placeholder="Paycheck, Rent, Groceries"
+              required
+            />
           </label>
           <label>
             Amount
-            <input id="amount" name="amount" type="number" step="0.01" min="0.01" placeholder="0.00" required />
+            <input
+              id="amount"
+              name="amount"
+              type="number"
+              step="0.01"
+              min="0.01"
+              placeholder="0.00"
+              required
+            />
           </label>
           <label>
             Type
@@ -55,20 +69,30 @@
           </label>
           <label>
             Category
-            <input id="category" name="category" type="text" placeholder="Salary, Food, Utilities" required />
+            <input
+              id="category"
+              name="category"
+              type="text"
+              placeholder="Salary, Food, Utilities"
+              required
+            />
           </label>
           <label>
             Date
             <input id="date" name="date" type="date" required />
           </label>
-          <button type="submit" class="btn-primary">Save Transaction</button>
+          <button type="submit" class="btn-primary">
+            Save All Transaction
+          </button>
         </form>
       </section>
 
       <section class="panel">
         <div class="list-header">
           <h2>Transactions</h2>
-          <button id="clear-all" type="button" class="btn-secondary">Clear All</button>
+          <button id="clear-all" type="button" class="btn-secondary">
+            Clear All Transactions
+          </button>
         </div>
         <ul id="transaction-list" class="tx-list" aria-live="polite"></ul>
       </section>
