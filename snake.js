@@ -18,7 +18,7 @@
   const baseTickMs = 140;
   const minTickMs = 74;
   const storageKey = "aesthetic-snake-high-score";
-
+  const storedHighScore = Number(localStorage.getItem(storageKey));
   const stars = Array.from({ length: 62 }, () => ({
     x: Math.random() * canvas.width,
     y: Math.random() * canvas.height,
@@ -33,7 +33,7 @@
     food: { x: 0, y: 0 },
     particles: [],
     score: 0,
-    highScore: Number(localStorage.getItem(storageKey) || 0),
+    highScore: Number.isFinite(storedHighScore) ? storedHighScore : 0,
     running: false,
     paused: false,
     gameOver: false,
