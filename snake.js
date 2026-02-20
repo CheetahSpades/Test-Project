@@ -1,4 +1,4 @@
-// git practice changes made by me.
+// git practice changes
 (() => {
   const canvas = document.getElementById("game-canvas");
   const ctx = canvas.getContext("2d");
