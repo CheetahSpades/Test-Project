@@ -1,4 +1,3 @@
-// git practice changes
 (() => {
   const canvas = document.getElementById("game-canvas");
   const ctx = canvas.getContext("2d");
@@ -17,6 +16,8 @@
   const cellSize = canvas.width / boardSize;
   const baseTickMs = 140;
   const minTickMs = 74;
+  const ratScore = 20;
+  const ratSpawnChance = 0.04;
   const storageKey = "aesthetic-snake-high-score";
   const storedHighScore = Number(localStorage.getItem(storageKey));
   const stars = Array.from({ length: 62 }, () => ({
@@ -31,6 +32,7 @@
     direction: { x: 1, y: 0 },
     queuedDirection: { x: 1, y: 0 },
     food: { x: 0, y: 0 },
+    rat: null,
     particles: [],
     score: 0,
     highScore: Number.isFinite(storedHighScore) ? storedHighScore : 0,
@@ -60,8 +62,46 @@
     do {
       x = Math.floor(Math.random() * boardSize);
       y = Math.floor(Math.random() * boardSize);
-    } while (state.snake.some((part) => part.x === x && part.y === y));
+    } while (
+      state.snake.some((part) => part.x === x && part.y === y) ||
+      (state.rat && state.rat.x === x && state.rat.y === y)
+    );
     state.food = { x, y };
+  }
+
+  function getOpenCell() {
+    const openCells = [];
+
+    for (let x = 0; x < boardSize; x += 1) {
+      for (let y = 0; y < boardSize; y += 1) {
+        const occupiedBySnake = state.snake.some((part) => part.x === x && part.y === y);
+        const occupiedByFood = state.food.x === x && state.food.y === y;
+        const occupiedByRat = state.rat && state.rat.x === x && state.rat.y === y;
+
+        if (!occupiedBySnake && !occupiedByFood && !occupiedByRat) {
+          openCells.push({ x, y });
+        }
+      }
+    }
+
+    if (openCells.length === 0) {
+      return null;
+    }
+
+    return openCells[Math.floor(Math.random() * openCells.length)];
+  }
+
+  function maybeSpawnRat() {
+    if (state.rat || Math.random() >= ratSpawnChance) {
+      return;
+    }
+
+    const nextRatCell = getOpenCell();
+    if (!nextRatCell) {
+      return;
+    }
+
+    state.rat = nextRatCell;
   }
 
   function resetGame() {
@@ -78,6 +118,7 @@
     state.paused = false;
     state.gameOver = false;
     state.tickMs = baseTickMs;
+    state.rat = null;
     state.particles = [];
     placeFood();
     syncHud();
@@ -99,7 +140,7 @@
   function spawnParticles(x, y, amount, hue) {
     for (let i = 0; i < amount; i += 1) {
       const angle = Math.random() * Math.PI * 2;
-      const speed = 0.3 + Math.random() * 1.4; 
+      const speed = 0.3 + Math.random() * 1.4;
       state.particles.push({
         x,
         y,
@@ -113,8 +154,8 @@
     }
   }
 
-  function growAndScore() {
-    state.score += 10;
+  function awardPoints(points) {
+    state.score += points;
     if (state.score > state.highScore) {
       state.highScore = state.score;
       localStorage.setItem(storageKey, String(state.highScore));
@@ -128,6 +169,23 @@
     const fy = state.food.y * cellSize + cellSize / 2;
     spawnParticles(fx, fy, 20, 20);
     syncHud();
+  }
+
+  function growAndScore() {
+    awardPoints(10);
+  }
+
+  function eatRat() {
+    const rat = state.rat;
+    if (!rat) {
+      return;
+    }
+
+    const fx = rat.x * cellSize + cellSize / 2;
+    const fy = rat.y * cellSize + cellSize / 2;
+    state.rat = null;
+    awardPoints(ratScore);
+    spawnParticles(fx, fy, 26, 10);
   }
 
   function endGame() {
@@ -163,10 +221,19 @@
     if (ateFood) {
       growAndScore();
       placeFood();
+      maybeSpawnRat();
+      return;
+    }
+
+    const ateRat = state.rat && nextHead.x === state.rat.x && nextHead.y === state.rat.y;
+    if (ateRat) {
+      eatRat();
+      maybeSpawnRat();
       return;
     }
 
     state.snake.pop();
+    maybeSpawnRat();
   }
 
   function updateParticles() {
@@ -245,6 +312,54 @@
     ctx.restore();
   }
 
+  function drawRat(time) {
+    if (!state.rat) {
+      return;
+    }
+
+    const x = state.rat.x * cellSize + cellSize / 2;
+    const y = state.rat.y * cellSize + cellSize / 2;
+    const bob = Math.sin(time * 0.012) * cellSize * 0.05;
+
+    ctx.save();
+    ctx.translate(x, y + bob);
+
+    ctx.strokeStyle = "rgba(247, 211, 175, 0.9)";
+    ctx.lineWidth = Math.max(1.5, cellSize * 0.08);
+    ctx.beginPath();
+    ctx.moveTo(cellSize * 0.08, cellSize * 0.04);
+    ctx.quadraticCurveTo(cellSize * 0.4, cellSize * 0.18, cellSize * 0.52, -cellSize * 0.12);
+    ctx.stroke();
+
+    ctx.fillStyle = "#b7b0bf";
+    ctx.beginPath();
+    ctx.ellipse(0, 0, cellSize * 0.28, cellSize * 0.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#d4ccd8";
+    ctx.beginPath();
+    ctx.arc(cellSize * 0.2, -cellSize * 0.02, cellSize * 0.14, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#f6b9cf";
+    ctx.beginPath();
+    ctx.arc(cellSize * 0.15, -cellSize * 0.16, cellSize * 0.05, 0, Math.PI * 2);
+    ctx.arc(cellSize * 0.28, -cellSize * 0.13, cellSize * 0.05, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#182437";
+    ctx.beginPath();
+    ctx.arc(cellSize * 0.24, -cellSize * 0.05, cellSize * 0.025, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#ff8e8e";
+    ctx.beginPath();
+    ctx.arc(cellSize * 0.34, cellSize * 0.01, cellSize * 0.035, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
   function drawSnake(time) {
     state.snake.forEach((part, index) => {
       const x = part.x * cellSize;
@@ -300,6 +415,7 @@
   function draw(time = 0) {
     drawBackground(time);
     drawFood(time);
+    drawRat(time);
     drawSnake(time);
     drawParticles();
   }
